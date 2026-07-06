@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Medium Publication Manager",
+  "version": "1.0.0",
+  "description": "Auto-review & manage Medium publication submissions",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://medium.com/*",
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "Medium Publication Manager",
+    "default_icon": {
+      "16": "public/icon-16.png",
+      "48": "public/icon-48.png",
+      "128": "public/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "public/icon-16.png",
+    "48": "public/icon-48.png",
+    "128": "public/icon-128.png"
+  },
+  "background": {
+    "service_worker": "src/background/background.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://medium.com/*"],
+      "js": ["src/content_scripts/medium.ts"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Medium Publication Manager</title>
+  </head>
+  <body class="w-[360px] bg-gray-50 text-gray-900 text-sm">
+    <div class="p-3 space-y-3">
+      <!-- Header -->
+      <header class="flex items-center gap-2">
+        <span class="text-lg">📝</span>
+        <h1 class="font-semibold text-base">Medium Publication Manager</h1>
+      </header>
+
+      <!-- Status -->
+      <section class="bg-white rounded-lg border border-gray-200 p-3 space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="text-gray-500">LLM</span>
+          <span id="status" class="font-medium">…</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-gray-500">Publication</span>
+          <span id="publication" class="font-medium truncate max-w-[180px]">…</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-gray-500">Pending</span>
+          <span id="pending" class="font-medium">…</span>
+        </div>
+        <div id="last-checked" class="text-xs text-gray-400"></div>
+        <div id="error" class="hidden text-xs text-red-600 whitespace-pre-wrap"></div>
+      </section>
+
+      <!-- Actions -->
+      <div class="flex gap-2">
+        <button
+          id="check-now"
+          class="flex-1 bg-green-700 hover:bg-green-800 disabled:opacity-50 text-white rounded-md px-3 py-1.5 font-medium"
+        >
+          🔄 Check Now
+        </button>
+        <button
+          id="toggle-settings"
+          class="flex-1 bg-gray-200 hover:bg-gray-300 rounded-md px-3 py-1.5 font-medium"
+        >
+          ⚙️ Settings
+        </button>
+      </div>
+
+      <!-- Daftar submission -->
+      <section id="list" class="space-y-2 max-h-80 overflow-y-auto"></section>
+
+      <!-- Settings -->
+      <section id="settings" class="hidden bg-white rounded-lg border border-gray-200 p-3 space-y-2">
+        <label class="block">
+          <span class="text-gray-500 text-xs">Publication slug</span>
+          <input
+            id="set-publication"
+            type="text"
+            class="mt-0.5 w-full border border-gray-300 rounded-md px-2 py-1"
+          />
+        </label>
+        <label class="block">
+          <span class="text-gray-500 text-xs">Check interval (menit)</span>
+          <input
+            id="set-interval"
+            type="number"
+            min="1"
+            class="mt-0.5 w-full border border-gray-300 rounded-md px-2 py-1"
+          />
+        </label>
+        <label class="block">
+          <span class="text-gray-500 text-xs">LLM base URL (OpenAI-compatible)</span>
+          <input
+            id="set-llm-url"
+            type="url"
+            placeholder="https://.../v1"
+            class="mt-0.5 w-full border border-gray-300 rounded-md px-2 py-1"
+          />
+        </label>
+        <label class="block">
+          <span class="text-gray-500 text-xs">LLM API key</span>
+          <input
+            id="set-llm-key"
+            type="password"
+            class="mt-0.5 w-full border border-gray-300 rounded-md px-2 py-1"
+          />
+        </label>
+        <label class="block">
+          <span class="text-gray-500 text-xs">LLM model</span>
+          <input
+            id="set-llm-model"
+            type="text"
+            class="mt-0.5 w-full border border-gray-300 rounded-md px-2 py-1"
+          />
+        </label>
+        <div class="flex items-center gap-2">
+          <button
+            id="test-llm"
+            class="bg-gray-200 hover:bg-gray-300 rounded-md px-2 py-1 text-xs font-medium"
+          >
+            🧪 Test LLM
+          </button>
+          <span id="llm-test-result" class="text-xs flex-1"></span>
+        </div>
+        <hr class="border-gray-200" />
+        <label class="block">
+          <span class="text-gray-500 text-xs"
+            >Aturan 1 — jumlah kata harus lebih dari (0 = nonaktif)</span
+          >
+          <input
+            id="set-minwords"
+            type="number"
+            min="0"
+            class="mt-0.5 w-full border border-gray-300 rounded-md px-2 py-1"
+          />
+        </label>
+        <label class="block">
+          <span class="text-gray-500 text-xs">Aturan 2 — topik genre (pisahkan dengan koma)</span>
+          <input
+            id="set-genres"
+            type="text"
+            placeholder="cerpen, puisi, fiksi, esai"
+            class="mt-0.5 w-full border border-gray-300 rounded-md px-2 py-1"
+          />
+        </label>
+        <label class="flex items-center gap-2">
+          <input id="set-requirephoto" type="checkbox" class="rounded" />
+          <span>Aturan 3 — artikel wajib punya foto</span>
+        </label>
+        <label class="block">
+          <span class="text-gray-500 text-xs"
+            >Prompt LLM (persona &amp; kriteria editor — format JSON &amp; daftar genre
+            ditambahkan otomatis)</span
+          >
+          <textarea
+            id="set-prompt"
+            rows="3"
+            class="mt-0.5 w-full border border-gray-300 rounded-md px-2 py-1"
+          ></textarea>
+        </label>
+        <label class="flex items-center gap-2">
+          <input id="set-autoexec" type="checkbox" class="rounded" />
+          <span>Auto-execute saran</span>
+        </label>
+        <p class="text-xs text-amber-600">
+          ⚠️ Kalau ON, saran accept/decline langsung dieksekusi tanpa tombol manual —
+          accept berarti artikel langsung terbit di publikasi.
+        </p>
+        <button
+          id="save-settings"
+          class="w-full bg-gray-800 hover:bg-gray-900 text-white rounded-md px-3 py-1.5 font-medium"
+        >
+          💾 Simpan
+        </button>
+      </section>
+
+      <!-- Footer -->
+      <footer id="footer" class="text-xs text-gray-400 flex justify-between">
+        <span id="foot-autoexec"></span>
+        <span id="foot-interval"></span>
+      </footer>
+    </div>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
